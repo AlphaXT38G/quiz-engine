@@ -135,9 +135,48 @@
       "type": "plot",
       "question": "Draw the curve of **y = x²**.",
       "fn": "x^2",
-      "x": [-3, 3],
-      "y": [-1, 9],
+      "x": [
+        -3,
+        3
+      ],
+      "y": [
+        -1,
+        9
+      ],
       "explanation": "A parabola: 0 at x = 0, 1 at ±1, 4 at ±2, 9 at ±3, symmetric about the y axis."
+    },
+    {
+      "type": "num",
+      "question": "How many planets of the Solar System are **closer to the Sun** than Jupiter?",
+      "answer": 4,
+      "explanation": "Mercury, Venus, Earth and Mars: the four rocky planets, inside the asteroid belt."
+    },
+    {
+      "type": "num",
+      "question": "Light from the Sun takes about how many **minutes** to reach the Earth (150 million km at 300 000 km/s)?",
+      "answer": 8.33,
+      "tolerance": 0.2,
+      "unit": "min",
+      "explanation": "150 000 000 / 300 000 = 500 s, and 500 / 60 ≈ 8.3 min."
+    },
+    {
+      "type": "scq",
+      "question": "Which planet is this?",
+      "img": "img/mars.svg",
+      "options": [
+        "Mars",
+        "Venus",
+        "Jupiter"
+      ],
+      "answer": 0,
+      "explanation": "The red planet: iron oxide covers its surface."
+    },
+    {
+      "type": "tf",
+      "question": "This loop prints the numbers 1 to 3.",
+      "code": "for i in range(3):\n    print(i)",
+      "answer": false,
+      "explanation": "`range(3)` gives 0, 1 and 2: it prints 0 to 2."
     }
   ]
 }
