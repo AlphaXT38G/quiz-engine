@@ -75,6 +75,9 @@ and an extract of code, kept line by line (`"code": "for i in range(3):
  "edges": [["start", "test"], ["test", "even", "yes"], ["test", "odd", "no"]]}
 
 {"type": "plot", "question": "Draw y = x²", "fn": "x^2", "x": [-3, 3], "y": [-1, 9]}
+
+{"type": "num", "question": "Light from the Sun takes how many minutes to reach us?",
+ "answer": 8.33, "tolerance": 0.2, "unit": "min"}
 ```
 
 `example/quiz/week3.json` has one of each. A world map is coming.
