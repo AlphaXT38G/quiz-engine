@@ -39,6 +39,7 @@ quiz_engine/
     ordering.py         order (pictures or words to put in order)
     flow.py             flow (flowcharts, organisation charts: boxes to fill in)
     plot.py             plot (draw the curve of a function)
+    number.py           num (a number to type)
   bundle.py           runtime/ -> quiz.js + quiz.css (manifest order), syntax checks
   build.py            what a build writes (see "What a build writes")
   runtime/            the browser side, plain scripts for Chromium 73 / Safari 12.1
