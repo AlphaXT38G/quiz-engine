@@ -4,8 +4,18 @@
     {
       "type": "mcq",
       "question": "Which of these are **prime numbers**?",
-      "options": ["2", "9", "13", "21", "29"],
-      "answer": [0, 2, 4],
+      "options": [
+        "2",
+        "9",
+        "13",
+        "21",
+        "29"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
       "explanation": "9 = 3 × 3 and 21 = 3 × 7; 2, 13 and 29 have no other divisor than 1 and themselves."
     },
     {
