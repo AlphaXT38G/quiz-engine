@@ -77,7 +77,10 @@ tests/                python -m unittest discover -s tests
 - `week`: its week (default: the number at the start of the file name, as notes-engine reads its
   weekly notes: `01`, `week3`, `week1a`, `week_2`). A chapter without a week goes under "Other".
 - Files are ordered naturally (`week2` before `week10`).
-- Every question has `type`, `question`, optional `explanation`, and its type's keys:
+- Every question has `type`, `question`, optional `explanation`, `img` (a picture of the quiz
+  folder shown under the question: a diagram, a schema; a missing file is a build error) and
+  `code` (an extract shown as is, line by line, in a monospace font, scrolling sideways rather
+  than wrapping), and its type's keys:
 
 | Type | Family (filter) | Keys | Score |
 |---|---|---|---|
