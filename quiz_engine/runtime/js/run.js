@@ -29,6 +29,16 @@ QZ.run = function (view, host, questions) {
     fill.style.transform = "scaleX(" + (i / questions.length) + ")";
   }
 
+  // The question's picture (`img`, a file of the quiz folder: a diagram, a schema), or nothing
+  function figure(q) {
+    if (!q.img) return null;
+    var img = QZ.el("img", "qz-figure");
+    img.src = view.base + q.img;
+    img.alt = "Figure of the question";
+    img.decoding = "async";
+    return img;
+  }
+
   function show() {
     var q = questions[i], type = QZ.types[q.type];
     answered = false;
