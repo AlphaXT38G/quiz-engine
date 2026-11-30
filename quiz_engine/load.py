@@ -47,7 +47,8 @@ def load_subject(quiz_dir):
         data = read_json(f)
         check_file(data, f)
         for i, q in enumerate(data["questions"]):  # the pictures a question shows must be there
-            for rel in TYPES[q["type"]].get("files", lambda q: [])(q):
+            files = TYPES[q["type"]].get("files", lambda q: [])(q) + ([q["img"]] if "img" in q else [])
+            for rel in files:
                 if not (quiz_dir / rel).is_file():
                     raise QuizError(f"{f}: question {i + 1} ({q['type']}): {rel} not found in {quiz_dir}")
         chapters.append({
