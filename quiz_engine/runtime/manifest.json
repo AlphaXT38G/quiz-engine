@@ -11,6 +11,7 @@
     "js/types/ordering.js",
     "js/types/flow.js",
     "js/types/plot.js",
+    "js/types/number.js",
     "js/pick.js",
     "js/selpanels.js",
     "js/launch.js",
