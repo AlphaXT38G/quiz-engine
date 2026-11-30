@@ -1,0 +1,13 @@
+/* ── types/number.css: a number to type (num), its unit, the right answer when wrong ── */
+.qz-num{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.6rem .8rem;border:1.5px solid var(--qz-line);border-radius:12px}
+.qz-num-input{font:inherit;font-size:1.15rem;font-weight:600;width:11rem;max-width:100%;padding:.45rem .6rem;border:0;border-bottom:2px dashed var(--qz-acc);
+  background:var(--qz-acc-bg);color:var(--qz-fg);border-radius:6px;font-variant-numeric:tabular-nums}
+.qz-num-input:focus{outline:none;border-bottom-style:solid}
+.qz-num-unit{color:var(--qz-mut);font-weight:600}
+.qz-num.is-right{border-color:var(--qz-good);background:var(--qz-good-bg);animation:qz-pop .35s cubic-bezier(.3,1.6,.5,1)}
+.qz-num.is-right .qz-num-input{background:transparent;border-bottom-color:transparent;color:var(--qz-good)}
+.qz-num.is-wrong{border-color:var(--qz-bad);background:var(--qz-bad-bg);animation:qz-shake .4s}
+.qz-num.is-wrong .qz-num-input{background:transparent;border-bottom-color:transparent;text-decoration:line-through;color:var(--qz-bad)}
+.qz-num-fix{flex-basis:100%;font-weight:700;color:var(--qz-good)}
+@media(pointer:coarse){.qz-num-input{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.qz-num.is-right,.qz-num.is-wrong{animation:none}}

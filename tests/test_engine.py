@@ -61,6 +61,18 @@ class ValidationTest(unittest.TestCase):
     def test_empty_questions(self):
         self.bad({"questions": []}, "non-empty list")
 
+    def test_img_and_code_on_any_question(self):
+        check_file(quiz({"type": "tf", "question": "q", "answer": True, "img": "img/a.svg", "code": "a = 1\nb = 2"}), "f.json")
+        self.bad(quiz({"type": "tf", "question": "q", "answer": True, "code": ""}), "\"code\" must be")
+        self.bad(quiz({"type": "scq", "question": "q", "options": ["a", "b"], "answer": 0, "img": 3}), "\"img\" must be")
+
+    def test_num(self):
+        check_file(quiz({"type": "num", "question": "q", "answer": 4.64, "tolerance": 0.05, "unit": "bits"}), "f.json")
+        check_file(quiz({"type": "num", "question": "q", "answer": 18}), "f.json")
+        self.bad(quiz({"type": "num", "question": "q", "answer": "18"}), "must be a number")
+        self.bad(quiz({"type": "num", "question": "q", "answer": 1, "tolerance": -1}), "tolerance")
+        self.bad(quiz({"type": "num", "question": "q", "answer": True}), "must be a number")
+
     def test_order(self):
         check_file(quiz({"type": "order", "question": "q", "items": ["a", {"img": "img/b.png", "label": "b"}]}), "f.json")
         self.bad(quiz({"type": "order", "question": "q", "items": ["a"]}), "at least 2")
@@ -109,6 +121,14 @@ class LoadTest(unittest.TestCase):
             with self.assertRaises(QuizError) as e:
                 load_subject(Path(d))
             self.assertIn("img/a.png not found", str(e.exception))
+
+    def test_missing_question_picture_is_an_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            q = {"type": "tf", "question": "q", "answer": True, "img": "img/schema.svg"}
+            (Path(d) / "01.json").write_text(json.dumps(quiz(q)), encoding="utf-8")
+            with self.assertRaises(QuizError) as e:
+                load_subject(Path(d))
+            self.assertIn("img/schema.svg not found", str(e.exception))
 
     def test_build_subject_copies_assets_and_drops_stale_files(self):
         with tempfile.TemporaryDirectory() as d:
@@ -164,6 +184,19 @@ class RuntimeTest(unittest.TestCase):
         )
         out = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout
         self.assertEqual(json.loads(out), [[9, -4, 7, 512, 1, 6, -4, 2, 2], 3])
+
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_number_parser(self):
+        # js/types/number.js reads typed numbers leniently: thousands separators, decimal comma, exponent
+        js = bundle.RUNTIME / "js"
+        script = (
+            "global.document={};global.window={};"
+            f"eval(require('fs').readFileSync({json.dumps(str(js / 'core.js'))},'utf8')"
+            f"+require('fs').readFileSync({json.dumps(str(js / 'types' / 'number.js'))},'utf8')+';global.QZ=QZ;');"
+            "console.log(JSON.stringify(['18',' 1 000,5 ',\"1'000\",'2.5e6','-3','abc','','1,2,3'].map(QZ.parseNumber).map(v=>isNaN(v)?null:v)));"
+        )
+        out = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout
+        self.assertEqual(json.loads(out), [18, 1000.5, 1000, 2500000, -3, None, None, None])
 
     def test_write_runtime(self):
         with tempfile.TemporaryDirectory() as d:

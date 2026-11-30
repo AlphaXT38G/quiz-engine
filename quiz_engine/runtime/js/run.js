@@ -1,5 +1,5 @@
 // ── run.js: the quiz itself, one question after the other ──
-// For each question: its type renders the answer area (QZ.types[..].render), Confirm grades it
+// For each question: its text, its picture (`img`) and code extract (`code`) if any, then its type renders the answer area (QZ.types[..].render), Confirm grades it
 // once, the type reveals what was right, a badge and the explanation follow, then Next.
 // Enter confirms / goes on, the type may take other keys (digits). The scores go to results.js.
 // view = { data, finish(results) } (view.js)
@@ -29,6 +29,16 @@ QZ.run = function (view, host, questions) {
     fill.style.transform = "scaleX(" + (i / questions.length) + ")";
   }
 
+  // The question's picture (`img`, a file of the quiz folder: a diagram, a schema), or nothing
+  function figure(q) {
+    if (!q.img) return null;
+    var img = QZ.el("img", "qz-figure");
+    img.src = view.base + q.img;
+    img.alt = "Figure of the question";
+    img.decoding = "async";
+    return img;
+  }
+
   function show() {
     var q = questions[i], type = QZ.types[q.type];
     answered = false;
@@ -40,6 +50,8 @@ QZ.run = function (view, host, questions) {
     var card = QZ.el("div", "qz-card", [
       QZ.el("div", "qz-card-tags", [QZ.el("span", "qz-tag", [type.label]), QZ.el("span", "qz-tag qz-tag-soft", [chapterOf[q.id] || ""])]),
       QZ.block("div", "qz-question", q.question),
+      figure(q),
+      q.code ? QZ.el("div", "qz-code", [q.code]) : null,
       handle.node,
       foot
     ]);

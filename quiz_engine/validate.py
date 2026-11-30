@@ -8,8 +8,9 @@ shared by every question are here; each type's own rules are in `types/` (one mo
 from .types import TYPES
 
 FILE_KEYS = {"title", "week", "questions"}
-# Keys every question may have, whatever its type
-COMMON_KEYS = {"type", "question", "explanation"}
+# Keys every question may have, whatever its type: `img`, a picture of the quiz folder shown under
+# the question (a diagram, a schema), and `code`, an extract of several lines shown as is
+COMMON_KEYS = {"type", "question", "explanation", "img", "code"}
 
 
 class QuizError(Exception):
@@ -48,8 +49,9 @@ def check_question(q, where):
         raise QuizError(f"{where}: unknown key(s) {sorted(unknown)}; allowed: {sorted(COMMON_KEYS | spec['keys'])}")
     if not _text(q.get("question")):
         raise QuizError(f"{where}: \"question\" must be a non-empty string")
-    if "explanation" in q and not _text(q["explanation"]):
-        raise QuizError(f"{where}: \"explanation\" must be a non-empty string")
+    for key in ("explanation", "img", "code"):
+        if key in q and not _text(q[key]):
+            raise QuizError(f"{where}: \"{key}\" must be a non-empty string")
     problem = spec["check"](q)
     if problem:
         raise QuizError(f"{where}: {problem}")

@@ -4,8 +4,18 @@
     {
       "type": "mcq",
       "question": "Which of these are **prime numbers**?",
-      "options": ["2", "9", "13", "21", "29"],
-      "answer": [0, 2, 4],
+      "options": [
+        "2",
+        "9",
+        "13",
+        "21",
+        "29"
+      ],
+      "answer": [
+        0,
+        2,
+        4
+      ],
       "explanation": "9 = 3 × 3 and 21 = 3 × 7; 2, 13 and 29 have no other divisor than 1 and themselves."
     },
     {
@@ -18,26 +28,106 @@
       "type": "flow",
       "question": "Complete the flowchart: it says whether **n** is even or odd.",
       "nodes": {
-        "start": {"text": "Start", "shape": "round"},
+        "start": {
+          "text": "Start",
+          "shape": "round"
+        },
         "read": "Read n",
-        "test": {"text": "n mod 2 = 0 ?", "shape": "diamond"},
-        "even": {"blank": ["even", "n is even", "pair"]},
-        "odd": {"blank": ["odd", "n is odd", "impair"]},
-        "end": {"text": "End", "shape": "round"}
+        "test": {
+          "text": "n mod 2 = 0 ?",
+          "shape": "diamond"
+        },
+        "even": {
+          "blank": [
+            "even",
+            "n is even",
+            "pair"
+          ]
+        },
+        "odd": {
+          "blank": [
+            "odd",
+            "n is odd",
+            "impair"
+          ]
+        },
+        "end": {
+          "text": "End",
+          "shape": "round"
+        }
       },
-      "rows": [["start"], ["read"], ["test"], ["even", "odd"], ["end"]],
-      "edges": [["start", "read"], ["read", "test"], ["test", "even", "yes"], ["test", "odd", "no"], ["even", "end"], ["odd", "end"]],
+      "rows": [
+        [
+          "start"
+        ],
+        [
+          "read"
+        ],
+        [
+          "test"
+        ],
+        [
+          "even",
+          "odd"
+        ],
+        [
+          "end"
+        ]
+      ],
+      "edges": [
+        [
+          "start",
+          "read"
+        ],
+        [
+          "read",
+          "test"
+        ],
+        [
+          "test",
+          "even",
+          "yes"
+        ],
+        [
+          "test",
+          "odd",
+          "no"
+        ],
+        [
+          "even",
+          "end"
+        ],
+        [
+          "odd",
+          "end"
+        ]
+      ],
       "explanation": "n mod 2 is the remainder of n divided by 2: 0 for an even number."
     },
     {
       "type": "order",
       "question": "Put the planets in order, from the **closest to the Sun** to the farthest.",
       "items": [
-        {"img": "img/mercury.svg", "label": "Mercury"},
-        {"img": "img/venus.svg", "label": "Venus"},
-        {"img": "img/earth.svg", "label": "Earth"},
-        {"img": "img/mars.svg", "label": "Mars"},
-        {"img": "img/jupiter.svg", "label": "Jupiter"}
+        {
+          "img": "img/mercury.svg",
+          "label": "Mercury"
+        },
+        {
+          "img": "img/venus.svg",
+          "label": "Venus"
+        },
+        {
+          "img": "img/earth.svg",
+          "label": "Earth"
+        },
+        {
+          "img": "img/mars.svg",
+          "label": "Mars"
+        },
+        {
+          "img": "img/jupiter.svg",
+          "label": "Jupiter"
+        }
       ],
       "explanation": "Mercury, Venus, Earth, Mars, then the gas giant Jupiter, past the asteroid belt."
     },
@@ -45,9 +135,48 @@
       "type": "plot",
       "question": "Draw the curve of **y = x²**.",
       "fn": "x^2",
-      "x": [-3, 3],
-      "y": [-1, 9],
+      "x": [
+        -3,
+        3
+      ],
+      "y": [
+        -1,
+        9
+      ],
       "explanation": "A parabola: 0 at x = 0, 1 at ±1, 4 at ±2, 9 at ±3, symmetric about the y axis."
+    },
+    {
+      "type": "num",
+      "question": "How many planets of the Solar System are **closer to the Sun** than Jupiter?",
+      "answer": 4,
+      "explanation": "Mercury, Venus, Earth and Mars: the four rocky planets, inside the asteroid belt."
+    },
+    {
+      "type": "num",
+      "question": "Light from the Sun takes about how many **minutes** to reach the Earth (150 million km at 300 000 km/s)?",
+      "answer": 8.33,
+      "tolerance": 0.2,
+      "unit": "min",
+      "explanation": "150 000 000 / 300 000 = 500 s, and 500 / 60 ≈ 8.3 min."
+    },
+    {
+      "type": "scq",
+      "question": "Which planet is this?",
+      "img": "img/mars.svg",
+      "options": [
+        "Mars",
+        "Venus",
+        "Jupiter"
+      ],
+      "answer": 0,
+      "explanation": "The red planet: iron oxide covers its surface."
+    },
+    {
+      "type": "tf",
+      "question": "This loop prints the numbers 1 to 3.",
+      "code": "for i in range(3):\n    print(i)",
+      "answer": false,
+      "explanation": "`range(3)` gives 0, 1 and 2: it prints 0 to 2."
     }
   ]
 }

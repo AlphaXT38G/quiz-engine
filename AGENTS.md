@@ -39,6 +39,7 @@ quiz_engine/
     ordering.py         order (pictures or words to put in order)
     flow.py             flow (flowcharts, organisation charts: boxes to fill in)
     plot.py             plot (draw the curve of a function)
+    number.py           num (a number to type)
   bundle.py           runtime/ -> quiz.js + quiz.css (manifest order), syntax checks
   build.py            what a build writes (see "What a build writes")
   runtime/            the browser side, plain scripts for Chromium 73 / Safari 12.1
@@ -76,7 +77,10 @@ tests/                python -m unittest discover -s tests
 - `week`: its week (default: the number at the start of the file name, as notes-engine reads its
   weekly notes: `01`, `week3`, `week1a`, `week_2`). A chapter without a week goes under "Other".
 - Files are ordered naturally (`week2` before `week10`).
-- Every question has `type`, `question`, optional `explanation`, and its type's keys:
+- Every question has `type`, `question`, optional `explanation`, `img` (a picture of the quiz
+  folder shown under the question: a diagram, a schema; a missing file is a build error) and
+  `code` (an extract shown as is, line by line, in a monospace font, scrolling sideways rather
+  than wrapping), and its type's keys:
 
 | Type | Family (filter) | Keys | Score |
 |---|---|---|---|
@@ -86,6 +90,7 @@ tests/                python -m unittest discover -s tests
 | `order` | Ordering | `items`: the right order; each a text or `{"img": "img/a.jpg", "label": "..."}` | share of pairs in the right order (× 0.9), 1 when all are |
 | `flow` | Diagrams | `nodes` (by id: a text, or `{"text" or "blank", "shape": box / round / diamond}`), `rows` (ids, top to bottom), `edges` (`[from, to]` or `[from, to, label]`) | share of blanks right |
 | `plot` | Graphs | `fn` (`"x^2"`, `"2sin(pi x)"`...), `x` and `y` ranges, `tolerance` (default 0.06 of the y range) | share of 60 x values drawn within tolerance; 85 % and more is 1 |
+| `num` | Numbers | `answer` (a number), `tolerance` (default 0, same unit), `unit` (shown after the box) | 0 or 1 |
 
 A `blank` is the answer or a list of accepted answers (the first one is shown when wrong),
 compared ignoring case, accents, punctuation and extra spaces. Pictures (`order`) are files of
@@ -93,6 +98,8 @@ the quiz folder: a missing one is a build error. A `flow` chart is laid out by r
 centred; arrows go down, sideways out of a node to one beside it (yes / no), side to side on a
 row, or around the right for a loop back up. A `plot` formula takes x, numbers, `+ - * / ^`,
 parentheses, implicit products (`2x`, `3(x+1)`), `pi`, `e`, `sin cos tan exp ln log sqrt abs`.
+A `num` answer is typed freely: `1 000`, `1'000`, `4,6` and `2.5e6` are read as numbers
+(`QZ.parseNumber`).
 
 Real examples of every type: `example/quiz/week3.json`.
 
@@ -171,19 +178,21 @@ select ── back arrow / Escape ──▶ onClose() (the host shows its page a
 | `types/ordering.js` | the Ordering family: `order`, dragged with Pointer Events (mouse or finger) or moved with the arrow keys, the others sliding into place (FLIP). The slot under the pointer is found from the layout (`offsetLeft` / `offsetTop`), never from where the cards are seen: a neighbour still sliding away would swap back and forth |
 | `types/flow.js` | the Diagrams family: `flow`, its boxes to fill in (Enter goes to the next one, then confirms) |
 | `types/plot.js` | the Graphs family: `plot`, drawn on a canvas, graded at 60 x values, revealed with the curve and its tolerance band |
+| `types/number.js` | the Numbers family: `num`, one box (numeric keyboard on phones) and its unit; `QZ.parseNumber()` reads the typed text leniently; a test runs it in node |
 | `pick.js` | `QZ.pick`: weeks and families of the data, the questions a selection gives, drawing them, restoring a saved selection. No DOM: easy to reason about |
 | `selpanels.js` | `QZ.selPanels`: the selection's panels, each `{node, refresh()}`: `content` (weeks and chapters), `kinds` (a chip per family), `length` |
 | `launch.js` | `QZ.launch()`: the launch zone (count, summary, Start, the host's decoration layer) |
 | `select.js` | the selection screen: the launch zone and the panels put together, `changed()` refreshing them all and saving the selection |
-| `run.js` | the run: progress bar, the question card, confirm, verdict, explanation, next |
+| `run.js` | the run: progress bar, the question card (text, `img`, `code`, the type's answer area), confirm, verdict, explanation, next |
 | `results.js` | the results screen |
 | `view.js` | **last**: the frame (back arrow, title, sound toggle), the steps, the keys (Escape, Enter, the types' keys), loading `data.json`, `window.QuizEngine` |
 
 ### CSS files, in cascade order
 
 `view.css` (the frame, buttons, the colour tokens) → `select.css` → `launch.css` → `run.css` → `results.css` →
-`types/choice.css` → `types/ordering.css` → `types/flow.css` → `types/plot.css` (one file per
-family).
+`types/choice.css` → `types/ordering.css` → `types/flow.css` → `types/plot.css` →
+`types/number.css` (one file per family). The question's picture and code extract are in
+`run.css` (`.qz-figure`, `.qz-code`).
 
 ### Colours: the quiz takes the screen's
 

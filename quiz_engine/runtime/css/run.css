@@ -11,6 +11,11 @@
 .qz-tag-soft{color:var(--qz-mut);background:transparent;border:1px solid var(--qz-line);text-transform:none;letter-spacing:0;font-weight:500}
 .qz-tag-soft:empty{display:none}
 .qz-question{font-size:1.12rem;line-height:1.5;margin-bottom:1rem}
+/* The question's picture (img) and code extract (code): the extract keeps its lines and spaces,
+   and scrolls sideways rather than wrapping (indentation matters in code) */
+.qz-figure{display:block;max-width:100%;max-height:22rem;height:auto;margin:0 auto 1rem;border-radius:8px}
+.qz-code{white-space:pre;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem;line-height:1.5;
+  margin:0 0 1rem;padding:.7rem .9rem;border-radius:8px;background:var(--qz-acc-bg);border:1px solid var(--qz-line);tab-size:2}
 
 .qz-card-foot{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-top:1rem}
 .qz-card-foot>.qz-btn{margin-left:auto}
@@ -32,6 +37,7 @@
   .qz-card{padding:.85rem .8rem .2rem}
   .qz-card-tags{margin-bottom:.5rem}
   .qz-question{font-size:1.02rem;line-height:1.45;margin-bottom:.75rem}
+  .qz-figure{max-height:16rem;margin-bottom:.75rem}.qz-code{font-size:.8rem;padding:.55rem .65rem;margin-bottom:.75rem}
   .qz-card-foot{margin-top:.6rem;padding-bottom:.8rem}
   .qz-card-foot:not(.is-answered){position:sticky;bottom:0;z-index:2;margin-left:-.8rem;margin-right:-.8rem;
     padding:.6rem calc(.8rem + var(--qz-dock-gap,0px)) calc(.6rem + env(safe-area-inset-bottom,0px)) .8rem;

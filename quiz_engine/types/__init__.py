@@ -8,10 +8,10 @@ module here plus its runtime file (`runtime/js/types/`); the tests check that bo
 the same names.
 """
 
-from . import choice, flow, ordering, plot, truefalse
+from . import choice, flow, number, ordering, plot, truefalse
 
 TYPES = {}
-for _module in (choice, truefalse, ordering, flow, plot):
+for _module in (choice, truefalse, ordering, flow, plot, number):
     for _name, _spec in _module.TYPES.items():
         assert _name not in TYPES, f"question type {_name} defined twice"
         TYPES[_name] = _spec
