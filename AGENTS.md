@@ -190,8 +190,9 @@ select ── back arrow / Escape ──▶ onClose() (the host shows its page a
 ### CSS files, in cascade order
 
 `view.css` (the frame, buttons, the colour tokens) → `select.css` → `launch.css` → `run.css` → `results.css` →
-`types/choice.css` → `types/ordering.css` → `types/flow.css` → `types/plot.css` (one file per
-family).
+`types/choice.css` → `types/ordering.css` → `types/flow.css` → `types/plot.css` →
+`types/number.css` (one file per family). The question's picture and code extract are in
+`run.css` (`.qz-figure`, `.qz-code`).
 
 ### Colours: the quiz takes the screen's
 
