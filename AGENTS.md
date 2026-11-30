@@ -98,6 +98,8 @@ the quiz folder: a missing one is a build error. A `flow` chart is laid out by r
 centred; arrows go down, sideways out of a node to one beside it (yes / no), side to side on a
 row, or around the right for a loop back up. A `plot` formula takes x, numbers, `+ - * / ^`,
 parentheses, implicit products (`2x`, `3(x+1)`), `pi`, `e`, `sin cos tan exp ln log sqrt abs`.
+A `num` answer is typed freely: `1 000`, `1'000`, `4,6` and `2.5e6` are read as numbers
+(`QZ.parseNumber`).
 
 Real examples of every type: `example/quiz/week3.json`.
 
