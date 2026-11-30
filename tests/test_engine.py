@@ -110,6 +110,14 @@ class LoadTest(unittest.TestCase):
                 load_subject(Path(d))
             self.assertIn("img/a.png not found", str(e.exception))
 
+    def test_missing_question_picture_is_an_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            q = {"type": "tf", "question": "q", "answer": True, "img": "img/schema.svg"}
+            (Path(d) / "01.json").write_text(json.dumps(quiz(q)), encoding="utf-8")
+            with self.assertRaises(QuizError) as e:
+                load_subject(Path(d))
+            self.assertIn("img/schema.svg not found", str(e.exception))
+
     def test_build_subject_copies_assets_and_drops_stale_files(self):
         with tempfile.TemporaryDirectory() as d:
             src, out = Path(d) / "quiz", Path(d) / "out"
