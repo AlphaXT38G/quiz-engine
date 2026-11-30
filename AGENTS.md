@@ -90,6 +90,7 @@ tests/                python -m unittest discover -s tests
 | `order` | Ordering | `items`: the right order; each a text or `{"img": "img/a.jpg", "label": "..."}` | share of pairs in the right order (× 0.9), 1 when all are |
 | `flow` | Diagrams | `nodes` (by id: a text, or `{"text" or "blank", "shape": box / round / diamond}`), `rows` (ids, top to bottom), `edges` (`[from, to]` or `[from, to, label]`) | share of blanks right |
 | `plot` | Graphs | `fn` (`"x^2"`, `"2sin(pi x)"`...), `x` and `y` ranges, `tolerance` (default 0.06 of the y range) | share of 60 x values drawn within tolerance; 85 % and more is 1 |
+| `num` | Numbers | `answer` (a number), `tolerance` (default 0, same unit), `unit` (shown after the box) | 0 or 1 |
 
 A `blank` is the answer or a list of accepted answers (the first one is shown when wrong),
 compared ignoring case, accents, punctuation and extra spaces. Pictures (`order`) are files of
