@@ -8,8 +8,9 @@ shared by every question are here; each type's own rules are in `types/` (one mo
 from .types import TYPES
 
 FILE_KEYS = {"title", "week", "questions"}
-# Keys every question may have, whatever its type
-COMMON_KEYS = {"type", "question", "explanation"}
+# Keys every question may have, whatever its type: `img`, a picture of the quiz folder shown under
+# the question (a diagram, a schema), and `code`, an extract of several lines shown as is
+COMMON_KEYS = {"type", "question", "explanation", "img", "code"}
 
 
 class QuizError(Exception):
