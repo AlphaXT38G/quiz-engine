@@ -58,6 +58,11 @@ swent/quiz/week2.json
 | `order` | put pictures (or words) in order, by dragging them |
 | `flow` | a flowchart or an organisation chart, with boxes to fill in |
 | `plot` | draw the curve of a function with the mouse or a finger |
+| `num` | type a number (with a tolerance and a unit) |
+
+Any question can also show a picture of the quiz folder under its text (`"img": "img/schema.svg"`)
+and an extract of code, kept line by line (`"code": "for i in range(3):
+    print(i)"`).
 
 ```json
 {"type": "order", "question": "From the closest to the Sun",
