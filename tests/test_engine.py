@@ -61,6 +61,18 @@ class ValidationTest(unittest.TestCase):
     def test_empty_questions(self):
         self.bad({"questions": []}, "non-empty list")
 
+    def test_img_and_code_on_any_question(self):
+        check_file(quiz({"type": "tf", "question": "q", "answer": True, "img": "img/a.svg", "code": "a = 1\nb = 2"}), "f.json")
+        self.bad(quiz({"type": "tf", "question": "q", "answer": True, "code": ""}), "\"code\" must be")
+        self.bad(quiz({"type": "scq", "question": "q", "options": ["a", "b"], "answer": 0, "img": 3}), "\"img\" must be")
+
+    def test_num(self):
+        check_file(quiz({"type": "num", "question": "q", "answer": 4.64, "tolerance": 0.05, "unit": "bits"}), "f.json")
+        check_file(quiz({"type": "num", "question": "q", "answer": 18}), "f.json")
+        self.bad(quiz({"type": "num", "question": "q", "answer": "18"}), "must be a number")
+        self.bad(quiz({"type": "num", "question": "q", "answer": 1, "tolerance": -1}), "tolerance")
+        self.bad(quiz({"type": "num", "question": "q", "answer": True}), "must be a number")
+
     def test_order(self):
         check_file(quiz({"type": "order", "question": "q", "items": ["a", {"img": "img/b.png", "label": "b"}]}), "f.json")
         self.bad(quiz({"type": "order", "question": "q", "items": ["a"]}), "at least 2")
