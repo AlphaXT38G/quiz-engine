@@ -183,7 +183,7 @@ select ── back arrow / Escape ──▶ onClose() (the host shows its page a
 | `selpanels.js` | `QZ.selPanels`: the selection's panels, each `{node, refresh()}`: `content` (weeks and chapters), `kinds` (a chip per family), `length` |
 | `launch.js` | `QZ.launch()`: the launch zone (count, summary, Start, the host's decoration layer) |
 | `select.js` | the selection screen: the launch zone and the panels put together, `changed()` refreshing them all and saving the selection |
-| `run.js` | the run: progress bar, the question card, confirm, verdict, explanation, next |
+| `run.js` | the run: progress bar, the question card (text, `img`, `code`, the type's answer area), confirm, verdict, explanation, next |
 | `results.js` | the results screen |
 | `view.js` | **last**: the frame (back arrow, title, sound toggle), the steps, the keys (Escape, Enter, the types' keys), loading `data.json`, `window.QuizEngine` |
 
