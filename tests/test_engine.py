@@ -185,6 +185,19 @@ class RuntimeTest(unittest.TestCase):
         out = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout
         self.assertEqual(json.loads(out), [[9, -4, 7, 512, 1, 6, -4, 2, 2], 3])
 
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_number_parser(self):
+        # js/types/number.js reads typed numbers leniently: thousands separators, decimal comma, exponent
+        js = bundle.RUNTIME / "js"
+        script = (
+            "global.document={};global.window={};"
+            f"eval(require('fs').readFileSync({json.dumps(str(js / 'core.js'))},'utf8')"
+            f"+require('fs').readFileSync({json.dumps(str(js / 'types' / 'number.js'))},'utf8')+';global.QZ=QZ;');"
+            "console.log(JSON.stringify(['18',' 1 000,5 ',\"1'000\",'2.5e6','-3','abc','','1,2,3'].map(QZ.parseNumber).map(v=>isNaN(v)?null:v)));"
+        )
+        out = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout
+        self.assertEqual(json.loads(out), [18, 1000.5, 1000, 2500000, -3, None, None, None])
+
     def test_write_runtime(self):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(write_runtime(Path(d)), [])
