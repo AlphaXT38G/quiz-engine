@@ -29,6 +29,7 @@
     "css/types/choice.css",
     "css/types/ordering.css",
     "css/types/flow.css",
-    "css/types/plot.css"
+    "css/types/plot.css",
+    "css/types/number.css"
   ]
 }
