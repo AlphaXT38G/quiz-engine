@@ -50,6 +50,8 @@ QZ.run = function (view, host, questions) {
     var card = QZ.el("div", "qz-card", [
       QZ.el("div", "qz-card-tags", [QZ.el("span", "qz-tag", [type.label]), QZ.el("span", "qz-tag qz-tag-soft", [chapterOf[q.id] || ""])]),
       QZ.block("div", "qz-question", q.question),
+      figure(q),
+      q.code ? QZ.el("div", "qz-code", [q.code]) : null,
       handle.node,
       foot
     ]);
