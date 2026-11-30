@@ -178,6 +178,7 @@ select ── back arrow / Escape ──▶ onClose() (the host shows its page a
 | `types/ordering.js` | the Ordering family: `order`, dragged with Pointer Events (mouse or finger) or moved with the arrow keys, the others sliding into place (FLIP). The slot under the pointer is found from the layout (`offsetLeft` / `offsetTop`), never from where the cards are seen: a neighbour still sliding away would swap back and forth |
 | `types/flow.js` | the Diagrams family: `flow`, its boxes to fill in (Enter goes to the next one, then confirms) |
 | `types/plot.js` | the Graphs family: `plot`, drawn on a canvas, graded at 60 x values, revealed with the curve and its tolerance band |
+| `types/number.js` | the Numbers family: `num`, one box (numeric keyboard on phones) and its unit; `QZ.parseNumber()` reads the typed text leniently; a test runs it in node |
 | `pick.js` | `QZ.pick`: weeks and families of the data, the questions a selection gives, drawing them, restoring a saved selection. No DOM: easy to reason about |
 | `selpanels.js` | `QZ.selPanels`: the selection's panels, each `{node, refresh()}`: `content` (weeks and chapters), `kinds` (a chip per family), `length` |
 | `launch.js` | `QZ.launch()`: the launch zone (count, summary, Start, the host's decoration layer) |
