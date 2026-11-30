@@ -1,5 +1,5 @@
 // ── run.js: the quiz itself, one question after the other ──
-// For each question: its type renders the answer area (QZ.types[..].render), Confirm grades it
+// For each question: its text, its picture (`img`) and code extract (`code`) if any, then its type renders the answer area (QZ.types[..].render), Confirm grades it
 // once, the type reveals what was right, a badge and the explanation follow, then Next.
 // Enter confirms / goes on, the type may take other keys (digits). The scores go to results.js.
 // view = { data, finish(results) } (view.js)
