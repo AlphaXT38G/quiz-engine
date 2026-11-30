@@ -108,11 +108,26 @@
       "type": "order",
       "question": "Put the planets in order, from the **closest to the Sun** to the farthest.",
       "items": [
-        {"img": "img/mercury.svg", "label": "Mercury"},
-        {"img": "img/venus.svg", "label": "Venus"},
-        {"img": "img/earth.svg", "label": "Earth"},
-        {"img": "img/mars.svg", "label": "Mars"},
-        {"img": "img/jupiter.svg", "label": "Jupiter"}
+        {
+          "img": "img/mercury.svg",
+          "label": "Mercury"
+        },
+        {
+          "img": "img/venus.svg",
+          "label": "Venus"
+        },
+        {
+          "img": "img/earth.svg",
+          "label": "Earth"
+        },
+        {
+          "img": "img/mars.svg",
+          "label": "Mars"
+        },
+        {
+          "img": "img/jupiter.svg",
+          "label": "Jupiter"
+        }
       ],
       "explanation": "Mercury, Venus, Earth, Mars, then the gas giant Jupiter, past the asteroid belt."
     },
